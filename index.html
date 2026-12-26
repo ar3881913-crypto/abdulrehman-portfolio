@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Abdulrehman - Professional Web Developer specializing in HTML, CSS, WordPress, and AI-powered web solutions.">
+  <meta name="keywords" content="Abdulrehman, Web Developer, WordPress Developer, HTML, CSS, AI Web Solutions, Frontend Developer, Freelance Developer">
+  <meta name="author" content="Abdulrehman">
+  <title>ABDULREHMAN | Web Developer & AI Solutions</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- LIVE SPECIAL EFFECT BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Mouse Trail Particle Container -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- Top Floating Controls (Live Effect Switcher & Audio) -->
+  <aside class="quick-controls" aria-label="Interactive Controls">
+    <div class="effect-selector-pill">
+      <span class="ctrl-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <label for="effect-mode" class="sr-only">Live Background Effect</label>
+      <select id="effect-mode" class="effect-select" title="Change Live Background Effect">
+        <option value="neural">✨ Neural Mesh</option>
+        <option value="warp">🚀 Warp Speed</option>
+        <option value="waves">🌊 Cyber Waves</option>
+      </select>
+    </div>
+
+    <button id="sound-toggle-btn" class="ctrl-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+      <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+      <span class="ctrl-label">SFX</span>
+    </button>
+  </aside>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Abdulrehman Homepage">
+        <div class="logo-wrapper">
+          <img src="assets/images/logo.jpg" alt="Abdulrehman Web Developer Logo" class="brand-img" id="nav-brand-img">
+        </div>
+        <div class="brand-text">
+          <span class="name">ABDULREHMAN</span>
+          <span class="role">WEB DEVELOPER</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-menu">
+        <a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-bolt"></i> Skills</a>
+        <a href="#projects" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Projects</a>
+        <a href="#services" class="nav-link"><i class="fa-solid fa-gears"></i> Services</a>
+        <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-glow nav-cta">
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <!-- Hero Text Column -->
+        <div class="hero-content">
+          <div class="badge-wrapper">
+            <span class="status-badge">
+              <span class="pulse-dot"></span>
+              Available for Freelance & Innovative Projects
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="greeting">Hello, I am</span>
+            <span class="hero-name glow-text">ABDULREHMAN</span>
+          </h1>
+
+          <div class="typewriter-container">
+            <span class="typewriter-prefix">I build &amp; design </span>
+            <span class="typewriter-text" id="typewriter"></span>
+            <span class="typewriter-cursor">|</span>
+          </div>
+
+          <p class="hero-description">
+            Passionate Web Developer specializing in <strong>clean semantic HTML</strong>, 
+            <strong>dynamic modern CSS styling</strong>, <strong>high-converting WordPress experiences</strong>, 
+            and <strong>cutting-edge AI integration</strong>. Turning visionary ideas into high-performance, 
+            interactive digital realities.
+          </p>
+
+          <!-- Core Skill Badges Quick Strip -->
+          <div class="hero-skill-strip">
+            <span class="mini-skill-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+            <span class="mini-skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+            <span class="mini-skill-tag"><i class="fa-brands fa-wordpress"></i> WordPress</span>
+            <span class="mini-skill-tag"><i class="fa-solid fa-brain"></i> AI Tech</span>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary btn-glow">
+              <i class="fa-solid fa-rocket"></i>
+              <span>Explore My Work</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fa-solid fa-message"></i>
+              <span>Get In Touch</span>
+            </a>
+            <a href="#about" class="btn btn-outline" id="download-cv-btn">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>CV / Summary</span>
+            </a>
+          </div>
+
+          <!-- Hero Quick Stats -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-number" data-target="50">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Projects Completed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
+              <span class="stat-label">Client Satisfaction</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="4">0</span><span class="stat-plus"> Core</span>
+              <span class="stat-label">HTML • CSS • WP • AI</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="24">0</span><span class="stat-plus">/7</span>
+              <span class="stat-label">Agile Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Graphic & Profile Pic Column -->
+        <div class="hero-visual">
+          <div class="profile-card-3d" id="profile-card">
+            <div class="cyber-frame-outer">
+              <div class="cyber-scanline"></div>
+              <div class="cyber-glow-ring"></div>
+              
+              <!-- Profile Image Container -->
+              <div class="profile-img-box">
+                <img src="assets/images/profile.jpg" alt="Abdulrehman Web Developer" class="profile-img" id="hero-profile-img">
+                <div class="profile-overlay-hud">
+                  <div class="hud-corner top-left"></div>
+                  <div class="hud-corner top-right"></div>
+                  <div class="hud-corner bottom-left"></div>
+                  <div class="hud-corner bottom-right"></div>
+                  <div class="hud-tag">ABDULREHMAN // DEV</div>
+                </div>
+              </div>
+
+              <!-- Floating Interactive Badges -->
+              <div class="floating-badge badge-wp" style="--delay: 0s;">
+                <div class="badge-icon"><i class="fa-brands fa-wordpress"></i></div>
+                <div class="badge-info">
+                  <strong>WordPress Pro</strong>
+                  <span>Theme &amp; CMS Master</span>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-ai" style="--delay: 1.5s;">
+                <div class="badge-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div class="badge-info">
+                  <strong>AI Integrated</strong>
+                  <span>Smart Solutions</span>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-code" style="--delay: 0.8s;">
+                <div class="badge-icon"><i class="fa-solid fa-code"></i></div>
+                <div class="badge-info">
+                  <strong>HTML &amp; CSS</strong>
+                  <span>Pixel Perfection</span>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-exp" style="--delay: 2.2s;">
+                <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="badge-info">
+                  <strong>Clean Code</strong>
+                  <span>SEO &amp; Speed Optimized</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <a href="#about" class="scroll-down-indicator" aria-label="Scroll to About section">
+        <span class="mouse-icon"><span class="mouse-wheel"></span></span>
+        <span class="scroll-text">EXPLORE MORE</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-id-card"></i> BIOGRAPHY</div>
+          <h2 class="section-title">Who is <span class="glow-text">Abdulrehman?</span></h2>
+          <p class="section-subtitle">Dedicated Web Developer blending aesthetic elegance with rock-solid code and next-gen AI capabilities.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Bio Text -->
+          <div class="about-bio-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="biometric-mesh"></canvas>
+            <div class="bio-header">
+              <div class="bio-avatar-sm">
+                <img src="assets/images/logo.jpg" alt="Abdulrehman Logo" class="bio-logo-thumb">
+              </div>
+              <div>
+                <h3 class="bio-name">Abdulrehman</h3>
+                <p class="bio-tagline">Web Developer &bull; WordPress Specialist &bull; AI Implementer</p>
+              </div>
+            </div>
+
+            <p class="bio-paragraph">
+              I am a modern web developer driven by a passion for crafting interactive, lightning-fast, and user-centric websites. 
+              My journey centers around mastering the fundamentals of the web—<strong>HTML5</strong> and <strong>CSS3</strong>—while 
+              empowering clients with scalable, dynamic <strong>WordPress CMS architectures</strong> and harnessing 
+              <strong>Artificial Intelligence</strong> to supercharge user experience and workflow productivity.
+            </p>
+
+            <p class="bio-paragraph">
+              Whether you need a high-converting business site, a customized WordPress WooCommerce store, 
+              or a cutting-edge web platform with smart AI integrations, I deliver clean code, responsive design across all devices, 
+              and smooth digital experiences tailored to your goals.
+            </p>
+
+            <div class="about-features-list">
+              <div class="feature-item">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <div>
+                  <strong>100% Mobile Responsive</strong>
+                  <span>Flawless experience on smartphones, tablets, and 4K displays.</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fa-solid fa-gauge-high"></i>
+                <div>
+                  <strong>Speed &amp; SEO Focused</strong>
+                  <span>Optimized asset loading, clean semantic structure, and Core Web Vitals.</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div>
+                  <strong>Modern Visual Effects</strong>
+                  <span>Smooth animations, interactive particle networks, and glassmorphic UI.</span>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fa-solid fa-robot"></i>
+                <div>
+                  <strong>AI-Enhanced Productivity</strong>
+                  <span>Utilizing AI tools &amp; APIs to build smarter, faster, and more engaging products.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bio-actions">
+              <a href="#contact" class="btn btn-primary btn-glow">
+                <i class="fa-solid fa-handshake"></i> Let's Collaborate
+              </a>
+              <a href="assets/images/logo.jpg" target="_blank" class="btn btn-outline">
+                <i class="fa-solid fa-eye"></i> View Official Logo
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Core Pillars & Value Matrix (Replacing the JSON object) -->
+          <div class="about-value-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="circuit-board"></canvas>
+            <div class="value-card-header">
+              <div class="value-header-badge"><i class="fa-solid fa-medal"></i> CORE EXPERTISE PILLARS</div>
+              <h3 class="value-title">Why Work With <span class="glow-text">Abdulrehman?</span></h3>
+              <p class="value-subtitle">Proven web engineering with focus on business results, clean syntax, and fast delivery.</p>
+            </div>
+
+            <div class="pillars-container">
+              <div class="pillar-box">
+                <div class="pillar-icon html-color"><i class="fa-brands fa-html5"></i></div>
+                <div class="pillar-content">
+                  <h4>HTML5 &amp; Modern Semantic Web</h4>
+                  <p>Clean, accessible code structured for maximal Google SEO ranking and frictionless cross-browser compatibility.</p>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon css-color"><i class="fa-brands fa-css3-alt"></i></div>
+                <div class="pillar-content">
+                  <h4>CSS3 &amp; Responsive 3D Styling</h4>
+                  <p>High-end fluid layouts, glassmorphism, 3D keyframe animations, and 100% mobile-adaptive screens.</p>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon wp-color"><i class="fa-brands fa-wordpress"></i></div>
+                <div class="pillar-content">
+                  <h4>WordPress &amp; WooCommerce Mastery</h4>
+                  <p>Custom theme tailoring, Elementor Pro design, checkout funnels, and sub-second caching optimization.</p>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon ai-color"><i class="fa-solid fa-brain"></i></div>
+                <div class="pillar-content">
+                  <h4>AI Integration &amp; Automation</h4>
+                  <p>Integrating modern LLMs, smart chatbots, and AI-accelerated workflows to give businesses a competitive edge.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Verified Badges Strip -->
+            <div class="verified-badges-strip">
+              <div class="v-badge"><i class="fa-solid fa-circle-check"></i> 100% Responsive</div>
+              <div class="v-badge"><i class="fa-solid fa-circle-check"></i> SEO &amp; Speed Optimized</div>
+              <div class="v-badge"><i class="fa-solid fa-circle-check"></i> 24/7 Fast Communication</div>
+              <div class="v-badge"><i class="fa-solid fa-circle-check"></i> Clean Code Standards</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-code"></i> TECH STACK</div>
+          <h2 class="section-title">Core <span class="glow-text">Skills &amp; Expertise</span></h2>
+          <p class="section-subtitle">Deep specialization in the user-demanded pillars: HTML, CSS, WordPress, and AI integration.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill Card 1: HTML5 -->
+          <div class="skill-card glass-panel" data-skill="html">
+            <canvas class="card-live-canvas" data-fx="html-matrix"></canvas>
+            <div class="skill-card-glow"></div>
+            <div class="skill-top">
+              <div class="skill-icon-wrap html-color">
+                <i class="fa-brands fa-html5"></i>
+              </div>
+              <div class="skill-percentage">95%</div>
+            </div>
+            <h3 class="skill-name">HTML5 Development</h3>
+            <p class="skill-desc">
+              Building bulletproof semantic architectures with clean markup, structured hierarchy, full accessibility (a11y), and optimal search engine indexation.
+            </p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="--target-width: 95%;"></div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">Semantic HTML</span>
+              <span class="tag">SEO Structure</span>
+              <span class="tag">A11y Accessibility</span>
+              <span class="tag">HTML5 Canvas</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 2: CSS3 -->
+          <div class="skill-card glass-panel" data-skill="css">
+            <canvas class="card-live-canvas" data-fx="css-cubes"></canvas>
+            <div class="skill-card-glow"></div>
+            <div class="skill-top">
+              <div class="skill-icon-wrap css-color">
+                <i class="fa-brands fa-css3-alt"></i>
+              </div>
+              <div class="skill-percentage">92%</div>
+            </div>
+            <h3 class="skill-name">CSS3 &amp; Modern Styling</h3>
+            <p class="skill-desc">
+              Mastery over responsive layouts with Flexbox and CSS Grid, custom 3D keyframe animations, glassmorphism, fluid typography, and cyber neon aesthetics.
+            </p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="--target-width: 92%;"></div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">CSS Grid &amp; Flexbox</span>
+              <span class="tag">Animations &amp; FX</span>
+              <span class="tag">Responsive Media</span>
+              <span class="tag">Glassmorphism</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 3: WordPress -->
+          <div class="skill-card glass-panel" data-skill="wordpress">
+            <canvas class="card-live-canvas" data-fx="wp-rings"></canvas>
+            <div class="skill-card-glow"></div>
+            <div class="skill-top">
+              <div class="skill-icon-wrap wp-color">
+                <i class="fa-brands fa-wordpress"></i>
+              </div>
+              <div class="skill-percentage">90%</div>
+            </div>
+            <h3 class="skill-name">WordPress Mastery</h3>
+            <p class="skill-desc">
+              Full-cycle WordPress solutions from custom child themes and Elementor Pro page building to WooCommerce storefronts, security hardening, and cache optimization.
+            </p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="--target-width: 90%;"></div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">Custom Themes</span>
+              <span class="tag">Elementor Pro</span>
+              <span class="tag">WooCommerce</span>
+              <span class="tag">Speed Optimization</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 4: AI Solutions -->
+          <div class="skill-card glass-panel" data-skill="ai">
+            <canvas class="card-live-canvas" data-fx="neural-synapse"></canvas>
+            <div class="skill-card-glow"></div>
+            <div class="skill-top">
+              <div class="skill-icon-wrap ai-color">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div class="skill-percentage">88%</div>
+            </div>
+            <h3 class="skill-name">AI &amp; Smart Web Integration</h3>
+            <p class="skill-desc">
+              Harnessing modern Artificial Intelligence APIs, smart chatbots, AI-assisted design prototyping, generative UI components, and automated web workflows.
+            </p>
+            <div class="progress-bar-container">
+              <div class="progress-bar" style="--target-width: 88%;"></div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">AI API Integration</span>
+              <span class="tag">Intelligent Chatbots</span>
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">Smart Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Supporting Skills Strip -->
+        <div class="skills-strip-box glass-panel">
+          <canvas class="card-live-canvas" data-fx="constellation-strip"></canvas>
+          <h4 class="strip-title"><i class="fa-solid fa-toolbox"></i> Supporting Toolkit &amp; Proficiencies</h4>
+          <div class="strip-items">
+            <div class="strip-item"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</div>
+            <div class="strip-item"><i class="fa-solid fa-paintbrush"></i> UI / UX Design</div>
+            <div class="strip-item"><i class="fa-brands fa-git-alt"></i> Git &amp; Version Control</div>
+            <div class="strip-item"><i class="fa-solid fa-bolt-lightning"></i> Speed &amp; Performance</div>
+            <div class="strip-item"><i class="fa-solid fa-magnifying-glass"></i> Technical SEO</div>
+            <div class="strip-item"><i class="fa-solid fa-lock"></i> Web Security Best Practices</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-briefcase"></i> SHOWCASE</div>
+          <h2 class="section-title">Featured <span class="glow-text">Projects &amp; Work</span></h2>
+          <p class="section-subtitle">Real-world applications, custom WordPress portals, and AI-powered interfaces built by Abdulrehman.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-controls" role="tablist">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="wordpress">WordPress</button>
+          <button class="filter-btn" data-filter="html-css">HTML &amp; CSS</button>
+          <button class="filter-btn" data-filter="ai">AI Web Apps</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- Project 1: AI SaaS Nexus -->
+          <article class="project-card glass-panel" data-category="ai">
+            <canvas class="card-live-canvas" data-fx="data-lasers"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual ai-bg">
+                <div class="mock-badge"><i class="fa-solid fa-brain"></i> AI Platform</div>
+                <div class="mock-code-screen">
+                  <div class="mock-bar"><span></span><span></span><span></span></div>
+                  <div class="mock-content">
+                    <p class="mock-p">&gt; Initializing AI Neural Model...</p>
+                    <p class="mock-accent">&gt; 100% Integrated with LLM API</p>
+                    <div class="mock-btn-group">
+                      <span class="mock-chip">Generate UI</span>
+                      <span class="mock-chip">Analyze Text</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <button class="btn-demo-view" data-project="ai-nexus">
+                  <i class="fa-solid fa-eye"></i> Quick Preview
+                </button>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">AI &bull; Modern Web</div>
+              <h3 class="project-title">Nexus AI Intelligence Portal</h3>
+              <p class="project-desc">
+                An intelligent web platform integrating AI language models with custom streaming responses, dynamic prompt templates, and sleek cyber dark mode.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-solid fa-robot"></i> AI APIs</span>
+                <span class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                <span class="tech-tag"><i class="fa-brands fa-css3-alt"></i> Modern CSS</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="ai-nexus">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/apple/Apple.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: LuxeStore E-Commerce (WordPress) -->
+          <article class="project-card glass-panel" data-category="wordpress">
+            <canvas class="card-live-canvas" data-fx="emerald-sparks"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual wp-bg">
+                <div class="mock-badge"><i class="fa-brands fa-wordpress"></i> WooCommerce</div>
+                <div class="mock-shop-screen">
+                  <div class="mock-product-row">
+                    <div class="mock-prod-item">
+                      <span class="mock-img-placeholder">🛍️</span>
+                      <span class="mock-price">$149</span>
+                    </div>
+                    <div class="mock-prod-item">
+                      <span class="mock-img-placeholder">⚡</span>
+                      <span class="mock-price">$220</span>
+                    </div>
+                  </div>
+                  <div class="mock-cart-badge">Instant Checkout &bull; 99.8% Speed Score</div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <a href="demos/luxestore/index.html" target="_blank" class="btn-demo-view">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">WordPress &bull; E-Commerce</div>
+              <h3 class="project-title">LuxeStore Brand &amp; Shop</h3>
+              <p class="project-desc">
+                High-performance WordPress WooCommerce store with custom responsive layout, multi-currency support, payment gateways, and sub-second load times.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-brands fa-wordpress"></i> WordPress</span>
+                <span class="tech-tag">WooCommerce</span>
+                <span class="tech-tag">Elementor Pro</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="luxestore">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/luxestore/index.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Apex Digital Agency (HTML & CSS) -->
+          <article class="project-card glass-panel" data-category="html-css">
+            <canvas class="card-live-canvas" data-fx="wireframe-terrain"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual html-bg">
+                <div class="mock-badge"><i class="fa-brands fa-html5"></i> HTML5 &bull; CSS3</div>
+                <div class="mock-agency-screen">
+                  <div class="mock-agency-hero">
+                    <span class="mock-hero-line lg"></span>
+                    <span class="mock-hero-line sm"></span>
+                    <div class="mock-agency-shapes">
+                      <span class="mock-shape circle"></span>
+                      <span class="mock-shape triangle"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <a href="demos/apex-agency/index.html" target="_blank" class="btn-demo-view">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">HTML &bull; CSS Animations</div>
+              <h3 class="project-title">Apex Agency Corporate Showcase</h3>
+              <p class="project-desc">
+                Ultra-smooth corporate portfolio created with semantic HTML5, pure CSS3 keyframe animations, glassmorphism cards, and interactive hover mechanics.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                <span class="tech-tag"><i class="fa-brands fa-css3-alt"></i> CSS3 Grid</span>
+                <span class="tech-tag">Responsive UI</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="apex-agency">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/apex-agency/index.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: NeuroChat AI Assistant -->
+          <article class="project-card glass-panel" data-category="ai">
+            <canvas class="card-live-canvas" data-fx="audio-spectrum"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual neuro-bg">
+                <div class="mock-badge"><i class="fa-solid fa-robot"></i> Smart AI Bot</div>
+                <div class="mock-chat-screen">
+                  <div class="mock-msg bot">👋 How can I accelerate your web project today?</div>
+                  <div class="mock-msg user">Let's build with HTML, CSS &amp; WordPress!</div>
+                  <div class="mock-msg bot">Excellent choice. Abdulrehman is on it! ⚡</div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <a href="demos/neuro-chat/index.html" target="_blank" class="btn-demo-view">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">AI Web App &bull; Frontend</div>
+              <h3 class="project-title">NeuroChat Conversational Agent</h3>
+              <p class="project-desc">
+                Interactive web chatbot interface built with seamless frontend state handling, typewriter streaming, customizable system prompts, and responsive CSS drawer.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-solid fa-brain"></i> AI Tech</span>
+                <span class="tech-tag"><i class="fa-brands fa-css3-alt"></i> CSS Flexbox</span>
+                <span class="tech-tag">Web APIs</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="neuro-chat">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/neuro-chat/index.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: WP Estate Portal (WordPress) -->
+          <article class="project-card glass-panel" data-category="wordpress">
+            <canvas class="card-live-canvas" data-fx="blueprint-radar"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual estate-bg">
+                <div class="mock-badge"><i class="fa-brands fa-wordpress"></i> Custom CMS</div>
+                <div class="mock-estate-screen">
+                  <div class="mock-estate-header">🏡 Modern Villa &bull; Beverly Hills</div>
+                  <div class="mock-estate-meta">
+                    <span>4 Bed</span> &bull; <span>3 Bath</span> &bull; <span>3,200 sqft</span>
+                  </div>
+                  <div class="mock-estate-badge">Dynamic Custom Post Types</div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <a href="demos/luxestore/index.html" target="_blank" class="btn-demo-view">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">WordPress &bull; Custom CMS</div>
+              <h3 class="project-title">UrbanNest Real Estate Hub</h3>
+              <p class="project-desc">
+                Comprehensive WordPress property platform built with custom post types, advanced taxonomy filtering, interactive maps, and lead capture forms.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-brands fa-wordpress"></i> WordPress</span>
+                <span class="tech-tag">ACF Pro</span>
+                <span class="tech-tag">Custom Search</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="wp-estate">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/luxestore/index.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: CyberGrid Interactive Portfolio (HTML/CSS) -->
+          <article class="project-card glass-panel" data-category="html-css">
+            <canvas class="card-live-canvas" data-fx="cyber-rain"></canvas>
+            <div class="project-thumbnail">
+              <div class="project-visual cyber-bg">
+                <div class="mock-badge"><i class="fa-brands fa-css3"></i> Cyberpunk UI</div>
+                <div class="mock-cyber-screen">
+                  <div class="neon-line neon-cyan"></div>
+                  <div class="neon-line neon-pink"></div>
+                  <div class="neon-chip">01000001 01010010</div>
+                </div>
+              </div>
+              <div class="project-overlay">
+                <a href="demos/apex-agency/index.html" target="_blank" class="btn-demo-view">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-category-tag">HTML5 &bull; CSS3 FX</div>
+              <h3 class="project-title">CyberGrid Interactive Showcase</h3>
+              <p class="project-desc">
+                Futuristic developer template featuring particle mesh background, neon gradient glow, sound fx audio feedback, and glassmorphic micro-interactions.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                <span class="tech-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                <span class="tech-tag">Audio FX API</span>
+              </div>
+              <div class="project-footer-btns">
+                <button class="btn btn-sm btn-primary project-modal-trigger" data-project="cyber-grid">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="demos/apex-agency/index.html" target="_blank" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-handshake-angle"></i> WHAT I OFFER</div>
+          <h2 class="section-title">Solutions Built for <span class="glow-text">Impact &amp; Growth</span></h2>
+          <p class="section-subtitle">Providing end-to-end web development with high performance, crisp aesthetics, and AI integration.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="service-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="binary-stream"></canvas>
+            <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+            <h3 class="service-title">Front-End Web Development</h3>
+            <p class="service-desc">
+              Custom web pages built from scratch with clean, semantic HTML5 and modern CSS3. Fully responsive, pixel-perfect, and cross-browser compatible.
+            </p>
+            <ul class="service-points">
+              <li><i class="fa-solid fa-circle-check"></i> Responsive layouts (Mobile, Tablet, Desktop)</li>
+              <li><i class="fa-solid fa-circle-check"></i> Modern CSS animations &amp; micro-interactions</li>
+              <li><i class="fa-solid fa-circle-check"></i> Clean, well-documented source code</li>
+            </ul>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="floating-hexagons"></canvas>
+            <div class="service-icon"><i class="fa-brands fa-wordpress"></i></div>
+            <h3 class="service-title">Custom WordPress Development</h3>
+            <p class="service-desc">
+              Tailored WordPress solutions including theme customization, Elementor Pro design, plugin setup, security hardening, and high-converting stores.
+            </p>
+            <ul class="service-points">
+              <li><i class="fa-solid fa-circle-check"></i> Custom Elementor &amp; Gutenberg designs</li>
+              <li><i class="fa-solid fa-circle-check"></i> WooCommerce online store configuration</li>
+              <li><i class="fa-solid fa-circle-check"></i> Easy-to-manage client admin dashboard</li>
+            </ul>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="quantum-orbit"></canvas>
+            <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3 class="service-title">AI Integration &amp; Automation</h3>
+            <p class="service-desc">
+              Empowering your digital platform with smart AI assistants, intelligent chatbots, automated data processing, and automated content workflows.
+            </p>
+            <ul class="service-points">
+              <li><i class="fa-solid fa-circle-check"></i> AI Chatbot &amp; Support integrations</li>
+              <li><i class="fa-solid fa-circle-check"></i> API connection with language models</li>
+              <li><i class="fa-solid fa-circle-check"></i> Automated content &amp; lead handling</li>
+            </ul>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="speed-streaks"></canvas>
+            <div class="service-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3 class="service-title">Speed &amp; Performance Boost</h3>
+            <p class="service-desc">
+              Accelerating website loading times to meet Google's Core Web Vitals, reducing bounce rates and directly boosting search engine rankings.
+            </p>
+            <ul class="service-points">
+              <li><i class="fa-solid fa-circle-check"></i> Asset minification &amp; modern WebP compression</li>
+              <li><i class="fa-solid fa-circle-check"></i> Cache configuration &amp; CDN integration</li>
+              <li><i class="fa-solid fa-circle-check"></i> 90+ PageSpeed score optimization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-comment-dots"></i> REPUTATION</div>
+          <h2 class="section-title">What Clients <span class="glow-text">Say</span></h2>
+          <p class="section-subtitle">Delivering high quality, open communication, and real business results.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="stardust"></canvas>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="quote">
+              "Abdulrehman transformed our sluggish WordPress site into a lightning-fast showcase! His eye for modern CSS detail and responsiveness was top notch."
+            </p>
+            <div class="client-meta">
+              <div class="client-avatar">RK</div>
+              <div>
+                <strong>Rayyan Khan</strong>
+                <span>Founder, Nexus Agency</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="bokeh-orbs"></canvas>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="quote">
+              "The AI chatbot integration Abdulrehman built into our website exceeded our expectations. Clean code, prompt delivery, and amazing communication throughout!"
+            </p>
+            <div class="client-meta">
+              <div class="client-avatar">SM</div>
+              <div>
+                <strong>Sarah Miller</strong>
+                <span>Product Manager, CloudScale</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="aurora-waves"></canvas>
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="quote">
+              "Abdulrehman's mastery of HTML5 and CSS animations brought our brand to life with stunning cyber-modern aesthetics. Highly recommended developer!"
+            </p>
+            <div class="client-meta">
+              <div class="client-avatar">ZA</div>
+              <div>
+                <strong>Zain Ahmed</strong>
+                <span>Tech Lead, FutureWave</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header text-center">
+          <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> GET IN TOUCH</div>
+          <h2 class="section-title">Let's Build Something <span class="glow-text">Extraordinary</span></h2>
+          <p class="section-subtitle">Have a project in mind, need a WordPress site, or want to integrate AI? Send a message today!</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Column -->
+          <div class="contact-info-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="radar-beacon"></canvas>
+            <div class="brand-contact-box">
+              <img src="assets/images/logo.jpg" alt="Abdulrehman Logo" class="contact-logo-img">
+              <h3 class="contact-title">ABDULREHMAN</h3>
+              <p class="contact-desc">
+                Always open to discussing new web development projects, creative ideas, or opportunities to be part of your vision.
+              </p>
+            </div>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <span class="detail-label">Email Me</span>
+                  <a href="mailto:ar3881913@gmail.com" class="detail-value">ar3881913@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="detail-icon whatsapp-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <div>
+                  <span class="detail-label">WhatsApp (Direct Chat)</span>
+                  <a href="https://wa.me/923290389320?text=Hi%20Abdulrehman,%20I%20am%20interested%20in%20your%20web%20development%20services!" target="_blank" class="detail-value whatsapp-link">
+                    +92 329 0389320
+                    <span class="direct-chat-tag">Chat Now</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <span class="detail-label">Location</span>
+                  <span class="detail-value loc-text">Chak 46/F, Chishtian, District Bahawalnagar, Punjab, Pakistan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links-box">
+              <span class="social-label">Connect with me:</span>
+              <div class="social-icons">
+                <a href="https://github.com" target="_blank" class="social-btn" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://twitter.com" target="_blank" class="social-btn" title="Twitter / X" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://wordpress.org" target="_blank" class="social-btn" title="WordPress Profile" aria-label="WordPress"><i class="fa-brands fa-wordpress"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-card glass-panel">
+            <canvas class="card-live-canvas" data-fx="interactive-mesh"></canvas>
+            <form id="contact-form" class="interactive-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Your Name *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                  </div>
+                  <span class="field-error" id="name-error">Please enter your name.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Your Email *</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                  </div>
+                  <span class="field-error" id="email-error">Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="service-select">Interested Service</label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-list-check"></i>
+                  <select id="service-select" name="service">
+                    <option value="wordpress">WordPress Website / Elementor</option>
+                    <option value="frontend">HTML5 &amp; CSS3 Development</option>
+                    <option value="ai">AI Integration &amp; Automation</option>
+                    <option value="ecommerce">E-Commerce Store (WooCommerce)</option>
+                    <option value="other">Full Custom Solution / Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-tag"></i>
+                  <input type="text" id="subject" name="subject" placeholder="New Project Collaboration">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message *</label>
+                <div class="input-wrap textarea-wrap">
+                  <i class="fa-solid fa-message"></i>
+                  <textarea id="message" name="message" rows="5" placeholder="Tell me about your project goals, timeline, and requirements..." required></textarea>
+                </div>
+                <span class="field-error" id="message-error">Please enter your message.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-glow btn-block" id="submit-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Send Message to Abdulrehman</span>
+              </button>
+
+              <div id="form-feedback" class="form-feedback" role="alert"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE MODAL (FOR PROJECT PREVIEW / DETAILS) -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Project Title</h3>
+        <button class="modal-close" id="modal-close" aria-label="Close Modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic Content injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-main-row">
+        <!-- Logo & Branding -->
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <img src="assets/images/logo.jpg" alt="Abdulrehman Web Developer" class="footer-logo">
+          </div>
+          <div class="footer-text">
+            <span class="f-name">ABDULREHMAN</span>
+            <p class="f-desc">Professional Web Developer &bull; HTML5, CSS3, WordPress &amp; AI Integration</p>
+            <p class="f-location"><i class="fa-solid fa-location-dot"></i> Chak 46/F, Chishtian, Bahawalnagar, Punjab, Pakistan</p>
+          </div>
+        </div>
+
+        <!-- Direct Email Contact Box -->
+        <div class="footer-email-box">
+          <span class="footer-box-label"><i class="fa-solid fa-paper-plane"></i> Direct Email Inquiries:</span>
+          <a href="mailto:ar3881913@gmail.com" class="footer-email-pill" title="Click to send email to Abdulrehman">
+            <i class="fa-solid fa-envelope"></i>
+            <span>ar3881913@gmail.com</span>
+            <i class="fa-solid fa-arrow-up-right-from-square email-arrow"></i>
+          </a>
+        </div>
+
+        <!-- Social Media Icons (Facebook, Instagram, YouTube, LinkedIn) -->
+        <div class="footer-social-section">
+          <span class="footer-box-label"><i class="fa-solid fa-share-nodes"></i> Connect on Social:</span>
+          <div class="footer-social-grid">
+            <a href="https://facebook.com" target="_blank" class="f-icon-btn f-facebook" title="Connect on Facebook" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="f-icon-btn f-instagram" title="Follow on Instagram" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="f-icon-btn f-youtube" title="Subscribe on YouTube" aria-label="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="f-icon-btn f-linkedin" title="Connect on LinkedIn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:ar3881913@gmail.com" class="f-icon-btn f-mail" title="Send Email (ar3881913@gmail.com)" aria-label="Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright Bar (Menu removed) -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 ABDULREHMAN. All Rights Reserved. Crafted with passion, code &amp; AI.</p>
+        <button id="back-to-top" class="back-to-top" title="Back to top" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
